@@ -1,0 +1,11 @@
+# Local Google Drive source assets, archives, and doc exports
+01_Sprite_Batches/
+*.zip
+*.docx
+ASSET_MANIFEST_v3_1.json
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

@@ -1,0 +1,367 @@
+{
+  "project": "06_Kai_Love_Env_Studio",
+  "version": "2.2-LoveEarth-Penang15-QA",
+  "total_assets": 69,
+  "assets": [
+    {
+      "file": "assets/biomes/biome_silent_village.webp",
+      "source": "LOV_BIOME_01_SUNLIT_RECYCLING_GARDEN_16x9.png",
+      "size": 108388
+    },
+    {
+      "file": "assets/biomes/biome_loom_forest.webp",
+      "source": "LOV_BIOME_02_ELDER_VILLAGE_TEA_LANE_16x9.png",
+      "size": 129032
+    },
+    {
+      "file": "assets/biomes/biome_iron_outpost.webp",
+      "source": "LOV_BIOME_05_RIVERBANK_CLEANUP_BRIDGE_16x9.png",
+      "size": 143640
+    },
+    {
+      "file": "assets/biomes/biome_whispering_woods.webp",
+      "source": "LOV_BIOME_06_COASTAL_MANGROVE_AND_TURTLE_BAY_16x9.png",
+      "size": 96196
+    },
+    {
+      "file": "assets/biomes/biome_crystal_cave.webp",
+      "source": "LOV_BIOME_07_RAINY_FLOOD_RELIEF_TOWN_SQUARE_16x9.png",
+      "size": 91404
+    },
+    {
+      "file": "assets/biomes/biome_citadel_core.webp",
+      "source": "LOV_BIOME_09_SOLAR_ROOFTOP_ECO_SCHOOL_16x9.png",
+      "size": 99500
+    },
+    {
+      "file": "assets/sprites/kai_idle.webp",
+      "source": "LOV_KAI_30_GRATITUDE_BOW_THREE_LOVES_16F_4x4.png",
+      "size": 81374
+    },
+    {
+      "file": "assets/sprites/kai_walk.webp",
+      "source": "LOV_KAI_11_ELDER_WALK_SUPPORT_ARM_16F_4x4.png",
+      "size": 99144
+    },
+    {
+      "file": "assets/sprites/kai_debug.webp",
+      "source": "LOV_KAI_21_MINDFUL_BREATHING_MEDITATION_16F_4x4.png",
+      "size": 94488
+    },
+    {
+      "file": "assets/sprites/kai_levelup.webp",
+      "source": "LOV_ENRICH_10_KAI_TRIO_HIGH_FIVE_STRING_MANTIS_16F_4x4.png",
+      "size": 118858
+    },
+    {
+      "file": "assets/sprites/kaicam_portrait.webp",
+      "source": "LOV_VFX_10A_KAICAM_JOYFUL_SPARKLE_16F_4x4.png",
+      "size": 94790
+    },
+    {
+      "file": "assets/sprites/kai_sword.webp",
+      "source": "LOV_TOOL_01_KAI_TONGS_SNIP_CLEANSE_16F_4x4.png",
+      "size": 107664
+    },
+    {
+      "file": "assets/sprites/kai_hammer.webp",
+      "source": "LOV_TOOL_04_KAI_WATERING_CAN_PURIFY_ARC_16F_4x4.png",
+      "size": 94796
+    },
+    {
+      "file": "assets/sprites/kai_parry.webp",
+      "source": "LOV_ENRICH_01_KAI_WASH_HANDS_SOAP_BUBBLES_16F_4x4.png",
+      "size": 102086
+    },
+    {
+      "file": "assets/sprites/kai_eat_bao.webp",
+      "source": "LOV_KAI_14_COOK_VEGGIE_WOK_STIRFRY_16F_4x4.png",
+      "size": 110556
+    },
+    {
+      "file": "assets/sprites/armor_4tier.webp",
+      "source": "LOV_GEAR_04_VEGGIE_CHEF_APRON_AND_LADLE_16F_4x4.png",
+      "size": 93856
+    },
+    {
+      "file": "assets/sprites/prop_campfire.webp",
+      "source": "LOV_PROP_01_FOUR_BIN_RECYCLING_STATION_16F_4x4.png",
+      "size": 94368
+    },
+    {
+      "file": "assets/sprites/pickup_crate.webp",
+      "source": "LOV_PROP_03_PLANT_BASED_BENTO_AND_TEA_TRAY_16F_4x4.png",
+      "size": 84492
+    },
+    {
+      "file": "assets/sprites/enemy_minions.webp",
+      "source": "LOV_ENM_01_PLASTIC_BOTTLE_BLOB_IDLE_16F_4x4.png",
+      "size": 74038
+    },
+    {
+      "file": "assets/sprites/vfx_crit.webp",
+      "source": "LOV_VFX_01A_ECO_RECYCLE_STAR_16F_4x4.png",
+      "size": 82368
+    },
+    {
+      "file": "assets/sprites/vfx_pow.webp",
+      "source": "LOV_PWR_05_KINDNESS_BOOST_SUNBEAM_16F_4x4.png",
+      "size": 75876
+    },
+    {
+      "file": "assets/sprites/vfx_boom.webp",
+      "source": "LOV_PWR_06_PURE_HARMONY_ZEN_RIPPLE_16F_4x4.png",
+      "size": 105202
+    },
+    {
+      "file": "assets/sprites/vfx_lotus.webp",
+      "source": "LOV_VFX_01D_GOLDEN_LOTUS_RADIANCE_16F_4x4.png",
+      "size": 70384
+    },
+    {
+      "file": "assets/sprites/kai_mag_fire.webp",
+      "source": "LOV_TOOL_05_KAI_SOLAR_LANTERN_FLASH_16F_4x4.png",
+      "size": 103348
+    },
+    {
+      "file": "assets/sprites/kai_mag_starlight.webp",
+      "source": "LOV_TOOL_07_KAI_FILTER_SPLASH_CLEANSE_16F_4x4.png",
+      "size": 90634
+    },
+    {
+      "file": "assets/sprites/kai_mag_hash_mute.webp",
+      "source": "LOV_TOOL_09_KAI_RESCUE_NET_GENTLE_SWEEP_16F_4x4.png",
+      "size": 98194
+    },
+    {
+      "file": "assets/sprites/kai_mag_ouroboros.webp",
+      "source": "LOV_TOOL_10_KAI_THREE_LOVES_HARMONY_CAST_16F_4x4.png",
+      "size": 91728
+    },
+    {
+      "file": "assets/sprites/pet_string.webp",
+      "source": "LOV_ANI_01_STRING_RECYCLING_FETCH_16F_4x4.png",
+      "size": 85394
+    },
+    {
+      "file": "assets/sprites/pet_mantis.webp",
+      "source": "LOV_ANI_02_BABY_MANTIS_SEED_PLANTER_16F_4x4.png",
+      "size": 95718
+    },
+    {
+      "file": "assets/sprites/kai_mounts.webp",
+      "source": "KAI_ACT_15_MOUNT_RIDE_AND_GALLOP_CAPYBARA_16F_4x4.png",
+      "size": 78394
+    },
+    {
+      "file": "assets/sprites/boss_bug_king.webp",
+      "source": "LOV_ENM_10_MEGA_LANDFILL_TITAN_BOSS_IDLE_16F_4x4.png",
+      "size": 99994
+    },
+    {
+      "file": "assets/sprites/boss_purify_cocoon.webp",
+      "source": "LOV_CLNS_10_LANDFILL_TITAN_TO_ECO_PARK_16F_4x4.png",
+      "size": 114364
+    },
+    {
+      "file": "assets/biomes/biome_penang_first_bridge.webp",
+      "source": "PENANG_SEAMLESS_21x9_penang_first_bridge.png",
+      "size": 50190,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_penang_second_bridge.webp",
+      "source": "PENANG_SEAMLESS_21x9_penang_second_bridge.png",
+      "size": 76612,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_tzu_chi_edu_centre.webp",
+      "source": "PENANG_SEAMLESS_21x9_tzu_chi_edu_centre.png",
+      "size": 60116,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_tzu_chi_sri_nibong.webp",
+      "source": "PENANG_SEAMLESS_21x9_tzu_chi_sri_nibong.png",
+      "size": 109418,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_tzu_chi_lumba_kuda.webp",
+      "source": "PENANG_SEAMLESS_21x9_tzu_chi_lumba_kuda.png",
+      "size": 103740,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_george_town_heritage.webp",
+      "source": "PENANG_SEAMLESS_21x9_george_town_heritage.png",
+      "size": 106132,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_penang_hill_habitat.webp",
+      "source": "PENANG_SEAMLESS_21x9_penang_hill_habitat.png",
+      "size": 90084,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_penang_botanic_gardens.webp",
+      "source": "PENANG_SEAMLESS_21x9_penang_botanic_gardens.png",
+      "size": 111290,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_chew_jetty_waterfront.webp",
+      "source": "PENANG_SEAMLESS_21x9_chew_jetty_waterfront.png",
+      "size": 79430,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_penang_national_park.webp",
+      "source": "PENANG_SEAMLESS_21x9_penang_national_park.png",
+      "size": 79320,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_kek_lok_si_pagoda.webp",
+      "source": "PENANG_SEAMLESS_21x9_kek_lok_si_pagoda.png",
+      "size": 95898,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_batu_ferringhi_sunset.webp",
+      "source": "PENANG_SEAMLESS_21x9_batu_ferringhi_sunset.png",
+      "size": 51646,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_tropical_spice_garden.webp",
+      "source": "PENANG_SEAMLESS_21x9_tropical_spice_garden.png",
+      "size": 126506,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_entopia_butterfly_farm.webp",
+      "source": "PENANG_SEAMLESS_21x9_entopia_butterfly_farm.png",
+      "size": 140048,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/biomes/biome_esplanade_padang_kota.webp",
+      "source": "PENANG_SEAMLESS_21x9_esplanade_padang_kota.png",
+      "size": 81968,
+      "seamless21x9": true
+    },
+    {
+      "file": "assets/sprites/mount_turtle.webp",
+      "source": "LOV_ANI_03_SEA_TURTLE_PLASTIC_RESCUE_16F_4x4.png",
+      "size": 80076
+    },
+    {
+      "file": "assets/sprites/mount_bird.webp",
+      "source": "LOV_ANI_05A_SONG_BIRD_HOP_AND_SING_16F_4x4.png",
+      "size": 51420
+    },
+    {
+      "file": "assets/sprites/enemy_kraken.webp",
+      "source": "LOV_ENM_04_GHOST_NET_KRAKEN_IDLE_16F_4x4.png",
+      "size": 84612
+    },
+    {
+      "file": "assets/sprites/enemy_golem.webp",
+      "source": "LOV_ENM_06_RUSTY_EWASTE_GOLEM_IDLE_16F_4x4.png",
+      "size": 78336
+    },
+    {
+      "file": "assets/sprites/enemy_smog.webp",
+      "source": "LOV_ENM_05_SMOG_PUFF_GREMLIN_IDLE_16F_4x4.png",
+      "size": 50696
+    },
+    {
+      "file": "assets/sprites/status_burn.webp",
+      "source": "LOV_VFX_07B_IMPATIENCE_PUFF_16F_4x4.png",
+      "size": 31552
+    },
+    {
+      "file": "assets/sprites/status_freeze.webp",
+      "source": "LOV_VFX_07A_WORRY_RAINCLOUD_16F_4x4.png",
+      "size": 25360
+    },
+    {
+      "file": "assets/sprites/status_silence.webp",
+      "source": "LOV_VFX_07C_SLEEPY_FATIGUE_MOON_16F_4x4.png",
+      "size": 34662
+    },
+    {
+      "file": "assets/sprites/status_cleanse.webp",
+      "source": "LOV_VFX_07D_CALM_CLARITY_SPARKLE_16F_4x4.png",
+      "size": 30456
+    },
+    {
+      "file": "assets/sprites/status_itchy.webp",
+      "source": "LOV_KSTAT_08_KAI_ITCHY_MOSQUITO_SCRATCH_16F_4x4.png",
+      "size": 77772
+    },
+    {
+      "file": "assets/sprites/kaicam_poison.webp",
+      "source": "LOV_STFX_10A_KAICAM_STOMACHACHE_SWEAT_16F_4x4.png",
+      "size": 74070
+    },
+    {
+      "file": "assets/sprites/kaicam_confuse.webp",
+      "source": "LOV_STFX_10B_KAICAM_QUEASY_NAUSEA_16F_4x4.png",
+      "size": 73814
+    },
+    {
+      "file": "assets/sprites/kaicam_bleed.webp",
+      "source": "LOV_STFX_10C_KAICAM_OUCH_SNEEZE_16F_4x4.png",
+      "size": 73080
+    },
+    {
+      "file": "assets/sprites/kaicam_cure.webp",
+      "source": "LOV_STFX_10D_KAICAM_SPARKLE_CURE_16F_4x4.png",
+      "size": 73892
+    },
+    {
+      "file": "assets/sprites/vfx_card_flip.webp",
+      "source": "LOV_VFX_09_SKILL_CARD_ECO_DRAFT_FLIP_16F_4x4.png",
+      "size": 36498
+    },
+    {
+      "file": "assets/sprites/vfx_sprout.webp",
+      "source": "LOV_VFX_01B_GREEN_SPROUT_BLOOM_16F_4x4.png",
+      "size": 62656
+    },
+    {
+      "file": "assets/sprites/vfx_heart.webp",
+      "source": "LOV_VFX_01C_KINDNESS_HEART_POP_16F_4x4.png",
+      "size": 57078
+    },
+    {
+      "file": "assets/sprites/vfx_sunbeam.webp",
+      "source": "LOV_VFX_06_SOLAR_SUNBEAM_CLEAN_ENERGY_16F_4x4.png",
+      "size": 47390
+    },
+    {
+      "file": "assets/sprites/vfx_lucky_wheel.webp",
+      "source": "VFX_MISC_21_LUCKY_WHEEL_OF_FORTUNE_SPIN_AND_JACKPOT_16F_4x4.png",
+      "size": 98610
+    },
+    {
+      "file": "assets/sprites/vfx_mythic_chest.webp",
+      "source": "VFX_MISC_31_GACHA_MYTHIC_CHEST_BOUNCE_AND_OPEN_16F_4x4.png",
+      "size": 76440
+    },
+    {
+      "file": "assets/sprites/prop_bell.webp",
+      "source": "LOV_PROP_10_MINDFUL_BELL_AND_LOTUS_CUSHION_16F_4x4.png",
+      "size": 61602
+    },
+    {
+      "file": "assets/sprites/kai_catch_bag.webp",
+      "source": "LOV_ENRICH_04_KAI_CATCH_FLYING_PLASTIC_BAG_16F_4x4.png",
+      "size": 69786
+    }
+  ]
+}

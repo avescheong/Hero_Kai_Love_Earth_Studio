@@ -1,0 +1,630 @@
+/* Upper Row: 65% Stage Canvas + 35% Compact Mission Card Sidebar (v2.0 Deluxe) */
+.workspace-upper {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(320px, 35fr);
+  gap: 8px;
+  min-height: 0;
+}
+
+.stage-panel {
+  background: #050812;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 6px;
+}
+
+.stage-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: #070c18;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 14px 36px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+/* FIX #3: 1-CLICK EMPTY-VOID QUICKSTART CTA */
+.void-quickstart {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #052e16;
+  border: 1.5px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 900;
+  max-width: 88%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42);
+  animation: gentleFloat 1.8s ease-in-out infinite alternate;
+  z-index: 15;
+}
+.void-quickstart:hover { filter: brightness(1.1); transform: translateX(-50%) scale(1.04); }
+
+@keyframes gentleFloat {
+  from { transform: translateX(-50%) translateY(0px); }
+  to { transform: translateX(-50%) translateY(-5px); }
+}
+
+.exit-playtest-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid var(--accent-cyan);
+  color: #e0f2fe;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* FIX #5: CELEBRATORY STEP-COMPLETE TOAST */
+.step-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6, 78, 59, 0.94);
+  border: 1.5px solid #34d399;
+  color: #ecfdf5;
+  border-radius: 999px;
+  padding: 6px 8px 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+  z-index: 25;
+}
+.toast-next-btn {
+  background: #34d399;
+  color: #052e16;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.toast-next-btn:hover { filter: brightness(1.1); }
+
+.z-legend {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: rgba(11, 16, 32, 0.88);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  pointer-events: none;
+}
+.z-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; color: #0b1020; }
+.z0 { background: #38bdf8; } .z1 { background: #818cf8; } .z2 { background: #34d399; }
+.z3 { background: #fbbf24; } .z4 { background: #f472b6; } .z5 { background: #fb923c; } .z7 { background: #fb7185; }
+
+/* STAGE QUICK-ACTION OVERLAY BAR */
+.stage-action-bar {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  left: auto;
+  max-width: calc(100% - 20px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: wrap;
+  background: rgba(8, 13, 26, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  padding: 4px 7px;
+  pointer-events: none;
+}
+.stage-action-bar > button { pointer-events: auto; }
+
+.stage-act-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease;
+}
+.stage-act-btn:hover { transform: translateY(-2px); }
+.stage-act-btn.battle { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.stage-act-btn.tactics { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.stage-act-btn.parry { background: linear-gradient(135deg, #eab308, #ca8a04); color: #1e1b4b; }
+.stage-act-btn.parry.hot { animation: parryPulse 0.55s infinite alternate; box-shadow: 0 0 22px #facc15; }
+.stage-act-btn.magic { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+.stage-act-btn.draft { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+.stage-act-btn.pet-q { background: linear-gradient(135deg, #d97706, #92400e); }
+.stage-act-btn.pet-e { background: linear-gradient(135deg, #10b981, #047857); }
+
+@keyframes parryPulse { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+.stage-next-day {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  border: 2px solid #fef3c7;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#stage-day-badge { background: rgba(0, 0, 0, 0.32); padding: 2px 7px; border-radius: 999px; font-size: 11px; }
+
+/* MISSION CARD SIDEBAR (Fix #6: Compact + Horizontal 5-Dot Stepper) */
+.mission-sidebar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.phase-tabs-scroll {
+  display: flex;
+  gap: 4px;
+  padding: 6px 18px 6px 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+  mask-image: linear-gradient(to right, #000 90%, transparent);
+}
+.phase-tab {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.phase-tab small { font-size: 9px; font-weight: 500; opacity: 0.85; }
+.phase-tab.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.phase-tab.phase-done { border-color: rgba(52, 211, 153, 0.55); color: var(--accent-emerald); }
+
+.mission-card {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.mission-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.step-badge {
+  background: rgba(251, 191, 36, 0.18); color: var(--accent-gold);
+  border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 999px;
+  padding: 2px 8px; font-size: 10.5px; font-weight: 800;
+}
+.spell-badge {
+  background: rgba(167, 139, 250, 0.18); color: var(--accent-violet);
+  border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 999px;
+  padding: 2px 8px; font-size: 10px; font-weight: 700;
+}
+
+/* Horizontal 5-Dot Stepper */
+.step-dots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.step-dot-btn {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 3px 2px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.step-dot-btn.active { border-color: var(--accent-cyan); color: #e0f2fe; background: rgba(56, 189, 248, 0.2); }
+.step-dot-btn.done { border-color: rgba(52, 211, 153, 0.6); color: #052e16; background: var(--accent-emerald); }
+
+.mission-card h2 { font-size: 13.5px; line-height: 1.25; }
+.mission-story { font-size: 11.5px; line-height: 1.38; color: #cbd5e1; }
+
+.syntax-box {
+  background: #070b16;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+}
+.syntax-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.syntax-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-cyan); font-weight: 800; }
+.mini-copy-btn {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.mini-copy-btn:hover { background: var(--accent-cyan); color: #082f49; }
+.syntax-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.mini-run-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid rgba(167, 243, 208, 0.5);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.mini-run-btn:hover { filter: brightness(1.1); }
+.inline-next-pill {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.inline-next-pill:hover { filter: brightness(1.1); }
+.syntax-box pre { font-family: var(--font-mono); font-size: 11.5px; color: #f8fafc; white-space: pre-wrap; word-break: break-word; }
+
+.tier-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tier-btn {
+  background: var(--bg-panel-alt); border: 1px solid var(--border-subtle); color: var(--text-muted);
+  font-size: 10px; font-weight: 700; padding: 3px; border-radius: 6px; cursor: pointer;
+}
+.tier-btn.active { background: rgba(52, 211, 153, 0.16); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+.tier-hint { font-size: 11px; line-height: 1.35; color: #bae6fd; background: rgba(56, 189, 248, 0.08); border-radius: 6px; padding: 5px 7px; }
+
+.step-list-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 10px; }
+.step-list-header { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+.step-checklist { list-style: none; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.step-item {
+  display: flex; align-items: center; gap: 7px; background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle); border-radius: 7px; padding: 4px 8px;
+  cursor: pointer; font-size: 11px;
+}
+.step-item:hover { border-color: var(--accent-cyan); }
+.step-item.active { background: rgba(56, 189, 248, 0.14); border-color: var(--accent-cyan); }
+.step-item.done { border-color: rgba(52, 211, 153, 0.45); }
+.step-check {
+  min-width: 22px; height: 17px; padding: 0 4px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 9.5px;
+  background: rgba(148, 163, 184, 0.18); color: var(--text-muted); flex-shrink: 0;
+}
+.step-item.done .step-check { background: var(--accent-emerald); color: #052e16; font-weight: 900; }
+
+/* MODAL CARDS */
+.wide-modal { width: min(690px, 94vw); }
+.draft-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; max-height: 55vh; overflow-y: auto; }
+.draft-card {
+  background: linear-gradient(160deg, #1b2848 0%, #10182b 100%);
+  border: 2px solid rgba(56, 189, 248, 0.45); border-radius: var(--radius-md);
+  padding: 12px; display: flex; flex-direction: column; gap: 6px;
+  cursor: pointer; text-align: left; color: var(--text-main);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.draft-card:hover { transform: translateY(-3px); border-color: var(--accent-gold); }
+.draft-card.epic { border-color: #c084fc; }
+.draft-card.legendary { border-color: #fbbf24; }
+.draft-card .card-rarity { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); }
+.draft-card .card-icon { font-size: 26px; }
+.draft-card h4 { font-size: 13.5px; }
+.draft-card p { font-size: 11px; color: #cbd5e1; line-height: 1.38; }
+
+/* v2.4 Mobile Stacking & Reduced Motion */
+@media (max-width: 900px) {
+  .workspace-upper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .workspace-upper > *,
+  .mission-sidebar,
+  .mission-card,
+  .syntax-box,
+  .step-dots,
+  .tier-tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mission-header {
+    flex-wrap: wrap;
+  }
+  .stage-panel {
+    padding: 4px;
+    width: 100%;
+    height: auto;
+  }
+  .stage-canvas-wrap {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+  }
+  #stage-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .void-quickstart {
+    bottom: 14%;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    max-width: 86%;
+  }
+  .stage-action-bar {
+    position: static;
+    margin-top: 6px;
+    max-width: 100%;
+    border-radius: 10px;
+    justify-content: center;
+    padding: 5px;
+  }
+  .mission-sidebar {
+    max-height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .void-quickstart,
+  .stage-act-btn.parry.hot {
+    animation-name: none !important;
+    animation-play-state: paused !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* BOLD INNOVATION: Interactive Penang Landmark Kindness Choice Card */
+.landmark-choice-card {
+  position: absolute;
+  bottom: 50px;
+  right: 12px;
+  width: min(360px, calc(100% - 24px));
+  background: rgba(11, 18, 36, 0.94);
+  border: 1.5px solid rgba(52, 211, 153, 0.72);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  z-index: 24;
+}
+.lcc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.lcc-badge { font-size: 10px; font-weight: 900; letter-spacing: 0.04em; color: #6ee7b7; text-transform: uppercase; }
+.lcc-close { background: transparent; border: none; color: #94a3b8; font-size: 13px; cursor: pointer; padding: 0 4px; }
+.lcc-prompt { font-size: 12px; line-height: 1.38; color: #f1f5f9; font-weight: 600; }
+.lcc-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.lcc-btn {
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.25;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.lcc-btn.opt-a { background: linear-gradient(135deg, #0284c7, #0369a1); }
+.lcc-btn.opt-b { background: linear-gradient(135deg, #059669, #047857); }
+.lcc-btn:hover { filter: brightness(1.12); }
+.stage-act-btn.eco-event { background: linear-gradient(135deg, #059669, #0284c7); }
+
+@media (max-width: 900px) {
+  .landmark-choice-card {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .step-toast { max-width: calc(100% - 16px); flex-wrap: wrap; gap: 6px; padding: 6px 10px; font-size: 11px; }
+  .step-toast .btn-next-step, .step-toast button { white-space: nowrap; flex-shrink: 0; padding: 4px 9px; font-size: 11px; }
+}
+
+/* === CINEMA VISUAL POLISH GATE (v2.6) === */
+.stage-panel {
+  background: radial-gradient(circle at 50% 40%, #0b1328 0%, #040711 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+#stage-canvas {
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.22), 0 18px 44px rgba(0, 0, 0, 0.68);
+}
+
+/* Fix #1: Sleek fit-content frosted glass action dock — replaces stretched hollow 999px oval & rainbow pill soup */
+.stage-action-bar {
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  border-radius: 14px;
+  padding: 5px 7px;
+  gap: 5px;
+  background: rgba(7, 12, 24, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.stage-act-btn {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #e2e8f0;
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.32);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.stage-act-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 41, 59, 0.96);
+  color: #fff;
+}
+.stage-act-btn.battle { background: rgba(127, 29, 29, 0.65); border-color: rgba(248, 113, 113, 0.62); color: #fee2e2; }
+.stage-act-btn.tactics { background: rgba(15, 118, 110, 0.42); border-color: rgba(45, 212, 191, 0.55); color: #ccfbf1; }
+.stage-act-btn.parry { background: rgba(133, 77, 14, 0.52); border-color: rgba(250, 204, 21, 0.62); color: #fef08a; }
+.stage-act-btn.parry.hot {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  border-color: #fef9c3;
+  color: #1e1b4b;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.72);
+}
+.stage-act-btn.magic { background: rgba(91, 33, 182, 0.48); border-color: rgba(167, 139, 250, 0.6); color: #ede9fe; }
+.stage-act-btn.draft { background: rgba(3, 105, 161, 0.48); border-color: rgba(56, 189, 248, 0.6); color: #e0f2fe; }
+.stage-act-btn.pet-q { background: rgba(146, 64, 14, 0.52); border-color: rgba(251, 191, 36, 0.58); color: #fef3c7; }
+.stage-act-btn.pet-e { background: rgba(6, 95, 70, 0.52); border-color: rgba(52, 211, 153, 0.58); color: #d1fae5; }
+.stage-act-btn.eco-event { background: rgba(6, 95, 70, 0.55); border-color: rgba(56, 189, 248, 0.65); color: #a7f3d0; }
+
+/* Primary Next Day CTA stands out clearly */
+.stage-next-day {
+  border-radius: 10px;
+  border: 1.5px solid rgba(254, 243, 199, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(234, 88, 12, 0.46);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.stage-next-day:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+/* Fix #8: Restraint on completed step dots & elevated mission sidebar */
+.mission-sidebar {
+  background: linear-gradient(180deg, rgba(17, 26, 46, 0.96) 0%, rgba(12, 19, 36, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.step-dot-btn {
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.step-dot-btn.done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.step-dot-btn.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(37, 99, 235, 0.28));
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.24);
+}
+.syntax-box {
+  background: linear-gradient(180deg, #060a14 0%, #090f1f 100%);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.12);
+}
+
+/* Fix #10: Frosted glass Penang Landmark Kindness Choice Card */
+.landmark-choice-card {
+  background: linear-gradient(165deg, rgba(14, 24, 46, 0.94) 0%, rgba(8, 14, 28, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(52, 211, 153, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px rgba(0, 0, 0, 0.68);
+}
+.lcc-btn {
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.lcc-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+@media (max-width: 900px) {
+  .stage-action-bar {
+    width: 100%;
+    backdrop-filter: none;
+    border-radius: 12px;
+  }
+  .landmark-choice-card {
+    backdrop-filter: none;
+  }
+}
+
+/* v2.6 Precision Polish: 1-row desktop dock & hide bar when all buttons are hidden on Empty Void */
+.stage-action-bar:not(:has(button:not(.hidden))) { display: none !important; }
+@media (min-width: 901px) {
+  .stage-action-bar {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .stage-act-btn {
+    padding: 4px 7px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .stage-next-day {
+    padding: 4px 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* v2.8 Bilingual Landmark Toggle & Penang Kindness Passport Stamps */
+.lcc-head-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lcc-lang-btn {
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0; cursor: pointer; letter-spacing: 0.02em;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.lcc-lang-btn:hover { background: rgba(16, 185, 129, 0.34); border-color: #6ee7b7; }
+.passport-stamps-section {
+  grid-column: 1 / -1; margin-top: 10px; padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+.passport-stamps-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; font-size: 13px; font-weight: 800; color: #a7f3d0;
+}
+.passport-stamps-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+}
+.stamp-pill {
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 23, 42, 0.55);
+  font-size: 11px; color: #94a3b8;
+}
+.stamp-pill.collected {
+  border-color: rgba(52, 211, 153, 0.6); background: rgba(6, 78, 59, 0.38); color: #ecfdf5;
+}
+.stamp-pill strong { font-size: 11.5px; color: inherit; }
+.stamp-pill span { font-size: 10.5px; opacity: 0.85; }

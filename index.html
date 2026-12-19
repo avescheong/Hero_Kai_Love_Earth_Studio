@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero Kai: Love & Earth Studio (v2.8 · 15 Seamless Penang Biomes)</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/stage.css" />
+  <link rel="stylesheet" href="css/dock.css" />
+</head>
+<body>
+  <div id="studio-app" class="studio-shell">
+    <!-- STREAMLINED 3-ZONE TOP BAR (Fix #1: Zero overflow on 1280px + Innovation #4: Creator Rank & Streak) -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="xp-ring-wrap" id="xp-ring-wrap" title="Mastery Progress">
+          <svg class="xp-ring" viewBox="0 0 40 40">
+            <circle class="xp-ring-bg" cx="20" cy="20" r="16"></circle>
+            <circle class="xp-ring-fill" id="xp-ring-fill" cx="20" cy="20" r="16"></circle>
+          </svg>
+          <span class="xp-ring-icon">🌿</span>
+        </div>
+        <div class="brand-titles">
+          <h1>Hero Kai: Love & Earth Studio <span class="ver-pill">v2.8</span></h1>
+          <div class="rank-row">
+            <span id="creator-rank" class="rank-badge">🌱 Eco-Steward</span>
+            <span id="progress-text" class="progress-text">0 / 60 Steps</span>
+            <span id="streak-pill" class="streak-pill hidden">🔥 0 Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Mode Switcher (Innovation #3: Full Cinematic Playtest Theater Mode) -->
+      <div class="topbar-center">
+        <div class="segmented mode-switcher" role="group" aria-label="Studio Mode">
+          <button id="btn-mode-dev" class="seg-btn active" type="button">🛠️ Code Studio</button>
+          <button id="btn-mode-play" class="seg-btn" type="button">🎬 Playtest Theater</button>
+        </div>
+      </div>
+
+      <!-- Right Action Cluster + Clean Tools Popover -->
+      <div class="topbar-controls">
+        <button id="btn-passport" class="tool-btn" type="button" title="12-Chapter Mastery Passport">🎓 Passport</button>
+        <button id="btn-save-modal" class="tool-btn" type="button" title="Save / Load 3 Slots & JSON">💾 Save</button>
+        <button id="btn-publish-game" class="tool-btn accent" type="button" title="Publish standalone playable HTML game">🚀 Publish</button>
+        <div class="tools-menu-wrap">
+          <button id="btn-tools-menu" class="tool-btn" type="button" aria-expanded="false" title="Studio Tools & Instant Demos">⚙️ Tools ▾</button>
+          <div id="tools-popover" class="tools-popover hidden">
+            <div class="pop-section">
+              <div class="pop-label">Animation Speed</div>
+              <div class="segmented full-w">
+                <button class="seg-btn speed-btn" data-speed="0.5" type="button">0.5x</button>
+                <button class="seg-btn speed-btn" data-speed="0.75" type="button">0.75x</button>
+                <button class="seg-btn speed-btn active" data-speed="1" type="button">1x</button>
+                <button class="seg-btn speed-btn" data-speed="2" type="button">2x</button>
+              </div>
+            </div>
+            <div class="pop-section">
+              <div class="pop-label">🗺️ Penang 15-Biome Pack (21:9 Seamless)</div>
+              <select id="penang-biome-select" class="pop-select" aria-label="Penang 15-Biome Picker">
+                <option value="">— Pick a Penang 21:9 Biome —</option>
+                <option value="penang_first_bridge">01. Penang 1st Bridge</option>
+                <option value="penang_second_bridge">02. Penang 2nd Bridge (Sultan Abdul Halim)</option>
+                <option value="tzu_chi_edu_centre">03. Penang Buddhist Tzu-Chi Education Centre</option>
+                <option value="tzu_chi_sri_nibong">04. Tzu Chi EPEC · Taman Sri Nibong</option>
+                <option value="tzu_chi_lumba_kuda">05. Buddhist Tzu-Chi Lumba Kuda EPEC</option>
+                <option value="george_town_heritage">06. George Town Heritage Walk</option>
+                <option value="penang_hill_habitat">07. Penang Hill & The Habitat Canopy</option>
+                <option value="penang_botanic_gardens">08. Penang Botanic Gardens</option>
+                <option value="chew_jetty_waterfront">09. Chew Jetty Waterfront</option>
+                <option value="penang_national_park">10. Penang National Park & Turtle Beach</option>
+                <option value="kek_lok_si_pagoda">11. Kek Lok Si Pagoda & Lotus Gardens</option>
+                <option value="batu_ferringhi_sunset">12. Batu Ferringhi Sunset Beach</option>
+                <option value="tropical_spice_garden">13. Tropical Spice Garden</option>
+                <option value="entopia_butterfly_farm">14. Entopia Butterfly Sanctuary</option>
+                <option value="esplanade_padang_kota">15. Esplanade & Padang Kota Lama</option>
+              </select>
+              <button id="btn-scroll-toggle" class="pop-btn" type="button">♾️ Infinite Scroll: OFF</button>
+            </div>
+            <div class="pop-section">
+              <div class="pop-label">Inspectors &amp; Audio</div>
+              <button id="btn-z-inspector" class="pop-btn" type="button">📐 Toggle 8-Layer Z-Grid</button>
+              <button id="btn-sfx-mute" class="pop-btn" type="button">🔊 Web Audio SFX: ON</button>
+              <button id="btn-lang-toggle" class="pop-btn" type="button">🌐 Event Language: EN / 繁體中文</button>
+              <button id="btn-export-py" class="pop-btn" type="button">🐍 Export Python (.py)</button>
+            </div>
+            <div class="pop-section">
+              <div class="pop-label">⚡ Instant Showcase Demos</div>
+              <button id="btn-demo-combat" class="pop-btn demo" type="button">🌿 Load Mid-Game Eco Demo (35/60)</button>
+              <button id="btn-demo-boss" class="pop-btn demo" type="button">🌍 Load Day-60 Landfill Titan Demo (55/60)</button>
+              <button id="btn-reset-void" class="pop-btn danger" type="button">🌑 Reset to Empty Void (0/60)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- UPPER ROW: 65% STAGE CANVAS + 35% MISSION CARD SIDEBAR (Expands to 100% in Playtest Theater!) -->
+    <main class="workspace-upper" id="workspace-upper">
+      <section class="stage-panel" aria-label="Live Love & Earth Stage">
+        <div class="stage-canvas-wrap">
+          <canvas id="stage-canvas" width="1280" height="720"></canvas>
+
+          <!-- Floating Empty-Void 1-Click Spark CTA (Fix #3) -->
+          <button id="btn-void-quickstart" class="void-quickstart" type="button">
+            ✨ Cast Your First Python Spell (Step 1.1) →
+          </button>
+
+          <!-- Floating Back-to-Code Pill (shown only in Playtest Theater Mode) -->
+          <button id="btn-exit-playtest" class="exit-playtest-btn hidden" type="button">
+            🛠️ Back to Code Studio
+          </button>
+
+          <div id="z-legend" class="z-legend hidden">
+            <span class="z-badge z0">Z=0 Biome</span>
+            <span class="z-badge z1">Z=1 Grid/Road</span>
+            <span class="z-badge z2">Z=2 Props/Weather</span>
+            <span class="z-badge z3">Z=3 Kai/Pets/Boss</span>
+            <span class="z-badge z4">Z=4 Armor/BandAid</span>
+            <span class="z-badge z5">Z=5 Status/Parry</span>
+            <span class="z-badge z7">Z=7 Callouts/HUD</span>
+          </div>
+
+          <!-- Step-Complete Celebratory Toast (Fix #5) -->
+          <div id="step-toast" class="step-toast hidden">
+            <span id="step-toast-msg">🌟 Step 1.1 Complete!</span>
+            <button id="btn-toast-next" class="toast-next-btn" type="button">Next Step ➡️</button>
+          </div>
+
+          <!-- BOLD INNOVATION: Interactive Penang Landmark Kindness Choice Card -->
+          <div id="landmark-choice-card" class="landmark-choice-card hidden" role="region" aria-label="Penang Landmark Eco-Event">
+            <div class="lcc-head">
+              <span id="lcc-badge" class="lcc-badge">🗺️ PENANG ECO-EVENT</span>
+              <div class="lcc-head-actions">
+                <button id="lcc-lang-btn" class="lcc-lang-btn" type="button" aria-label="Toggle English or Traditional Chinese">🌐 中文</button>
+                <button id="lcc-close" class="lcc-close" type="button" aria-label="Dismiss event">✕</button>
+              </div>
+            </div>
+            <div id="lcc-prompt" class="lcc-prompt">A Penang eco-dilemma awaits!</div>
+            <div class="lcc-actions">
+              <button id="lcc-opt-a" class="lcc-btn opt-a" type="button">🛡️ Option A</button>
+              <button id="lcc-opt-b" class="lcc-btn opt-b" type="button">🪷 Option B</button>
+            </div>
+          </div>
+
+          <!-- Stage Quick-Action Overlay Bar -->
+          <div class="stage-action-bar" id="stage-action-bar">
+            <button id="btn-stage-pet-q" class="stage-act-btn pet-q hidden" type="button">🐾 [Q] String</button>
+            <button id="btn-stage-pet-e" class="stage-act-btn pet-e hidden" type="button">🦗 [E] Mantis</button>
+            <button id="btn-stage-draft" class="stage-act-btn draft hidden" type="button">🃏 Draft 3 Cards</button>
+            <button id="btn-stage-magic" class="stage-act-btn magic hidden" type="button">☀️ Eco-Skill</button>
+            <button id="btn-stage-parry" class="stage-act-btn parry hidden" type="button">🫧 Wash & Shield</button>
+            <button id="btn-stage-battle" class="stage-act-btn battle hidden" type="button">🌿 Eco-Cleanse</button>
+            <button id="btn-stage-tactics" class="stage-act-btn tactics hidden" type="button" title="Run Python Auto-Tactics AI turn">🤖 Auto-Tactics</button>
+            <button id="btn-stage-event" class="stage-act-btn eco-event hidden" type="button" title="Trigger Penang Landmark Kindness Choice">🗺️ Eco-Event</button>
+            <button id="btn-stage-next-day" class="stage-next-day hidden" type="button">
+              ☀️ NEXT DAY <span id="stage-day-badge">Day 1 / 60</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPACT HIGH-CLARITY MISSION SIDEBAR (Fix #6: Horizontal 5-Dot Stepper + Zero Squeezing) -->
+      <aside class="mission-sidebar" id="mission-sidebar" aria-label="Mission Card and Python Tutorial Sidebar">
+        <div class="phase-tabs-scroll" id="phase-tabs" role="tablist"></div>
+
+        <div class="mission-card" id="mission-card">
+          <div class="mission-header">
+            <span class="step-badge" id="mission-step-id">Step 1.1</span>
+            <span class="spell-badge" id="mission-spell">Spell 1 · print()</span>
+            <button id="btn-inline-next" class="inline-next-pill hidden" type="button">Next Step →</button>
+          </div>
+
+          <!-- Horizontal 5-Dot Step Stepper (always visible without scrolling!) -->
+          <div id="step-dots" class="step-dots" aria-label="Phase Steps"></div>
+
+          <h2 id="mission-title">Awaken the Blueprint Grid</h2>
+          <p class="mission-story" id="mission-story"></p>
+
+          <div class="syntax-box">
+            <div class="syntax-head">
+              <span class="syntax-label">Target Python Syntax</span>
+              <span class="syntax-actions"><button id="btn-try-syntax" class="mini-copy-btn" type="button" title="Put this syntax into editor">↳ Load</button><button id="btn-quick-run-syntax" class="mini-run-btn" type="button" title="Load and run this step immediately">⚡ Run</button></span>
+            </div>
+            <pre id="mission-syntax"><code>stage_grid("on")</code></pre>
+          </div>
+
+          <div class="tier-tabs" role="group" aria-label="Difficulty Hint Tier">
+            <button class="tier-btn active" data-tier="apprentice" type="button">🌱 Apprentice</button>
+            <button class="tier-btn" data-tier="wizard" type="button">🔮 Wizard</button>
+            <button class="tier-btn" data-tier="master" type="button">👑 Master</button>
+          </div>
+          <p class="tier-hint" id="mission-tier-hint"></p>
+        </div>
+
+        <div class="step-list-wrap">
+          <div class="step-list-header">
+            <span id="phase-title-label">Phase 1 Checklist</span>
+            <span id="phase-completion-label">0 / 5</span>
+          </div>
+          <ul id="step-checklist" class="step-checklist"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- LOWER ROW: 50% ADVENTURE LOG + LIVE MEMORY VAULT (Innovation #2) | 50% PYTHON SPELL DOCK -->
+    <section class="workspace-lower" id="workspace-lower">
+      <div class="log-panel">
+        <div class="panel-header">
+          <div class="log-tabs">
+            <button id="tab-log-story" class="log-tab active" type="button">📜 Adventure Log</button>
+            <button id="tab-log-vault" class="log-tab" type="button">🔮 Memory Vault <span id="vault-count" class="vault-count">0</span></button>
+          </div>
+          <div class="day-meter" id="day-meter">
+            <span id="log-day-label">Locked</span>
+            <div class="day-bar-track"><div class="day-bar-fill" id="day-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Adventure Log -->
+        <div id="log-story-view" class="log-view">
+          <div id="log-locked-veil" class="log-locked-veil">
+            <div class="veil-icon">🔒</div>
+            <div class="veil-title">Adventure Log Sleeping in the Void</div>
+            <p>Type <code>print("...")</code> in Step 1.5 or <code>day = 1</code> in Phase 2 to awaken your 60-Day Journey log!</p>
+          </div>
+          <ul id="adventure-log" class="adventure-log hidden"></ul>
+        </div>
+
+        <!-- Tab 2: Live Python Memory Vault Inspector (Innovation #2) -->
+        <div id="log-vault-view" class="log-view hidden">
+          <div id="vault-empty" class="vault-empty">
+            No variables stored yet! Run <code>biome = "penang_first_bridge"</code> or <code>hp = 100</code> to watch your Python Memory Vault light up with live types.
+          </div>
+          <div id="vault-grid" class="vault-grid"></div>
+        </div>
+      </div>
+
+      <div class="dock-panel">
+        <div class="panel-header">
+          <div class="panel-title">🐍 Python Spell Dock</div>
+          <div class="dock-shortcut"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Run · <kbd>Alt</kbd>+<kbd>→</kbd> Next Step</div>
+        </div>
+
+        <div class="chips-bar" id="chips-bar" aria-label="Student Choice Chips">
+          <span class="chips-label">Smart Chips:</span>
+          <div id="chips-container" class="chips-container"></div>
+        </div>
+
+        <!-- Code Editor with Live Line-Number Gutter (Fix #2) -->
+        <div class="editor-wrap">
+          <div id="line-gutter" class="line-gutter" aria-hidden="true">1</div>
+          <textarea
+            id="code-editor"
+            class="code-editor"
+            spellcheck="false"
+            placeholder='Type your Python line here, e.g. stage_grid("on")'
+          ></textarea>
+        </div>
+
+        <div id="feedback-banner" class="feedback-banner neutral">
+          <span class="fb-icon">✨</span>
+          <span id="feedback-text">Empty Void ready! Click the glowing button on stage or type Step 1.1 below.</span>
+        </div>
+
+        <div class="dock-actions">
+          <button id="btn-run-code" class="run-btn" type="button">⚡ Run Python Code</button>
+          <button id="btn-insert-starter" class="sec-btn" type="button" title="Insert Apprentice hint starter">💡 Example</button>
+          <button id="btn-undo-code" class="sec-btn" type="button" title="Restore previous spell">↩️ Last</button>
+          <button id="btn-clear-editor" class="sec-btn" type="button">🧹 Clear</button>
+          <button id="btn-next-step" class="sec-btn next-btn hidden" type="button">Next Step ➡️</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SAVE / LOAD 3-SLOT + JSON MODAL -->
+  <div id="save-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="save-modal-title">💾 Save &amp; Load Your Love &amp; Earth Studio</h3>
+        <button id="btn-close-modal" class="close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Save your progress to 3 browser slots or export a portable <code>.json</code> file to continue next class.</p>
+      <div id="save-slots-list" class="save-slots-list"></div>
+      <div class="modal-footer">
+        <button id="btn-export-json" class="tool-btn accent" type="button">⬇️ Export .json</button>
+        <label class="tool-btn file-label">
+          ⬆️ Import .json
+          <input id="input-import-json" class="sr-only" type="file" accept=".json,application/json" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL: 3-CARD DRAFT / CAMPFIRE / MASTERY PASSPORT -->
+  <div id="interactive-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="im-title">
+    <div class="modal-card wide-modal">
+      <div class="modal-head">
+        <h3 id="im-title">🃏 3-Card Roguelike Skill Draft</h3>
+        <button id="btn-close-im" class="close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc" id="im-desc"></p>
+      <div id="im-body" class="draft-cards-grid"></div>
+      <div id="im-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- 1. Config & Standalone Asset Loader -->
+  <script src="js/config/assets.js"></script>
+  <script src="js/config/catalog.js"></script>
+
+  <!-- 2. Core Engine -->
+  <script src="js/engine/sfx.js"></script>
+  <script src="js/engine/state.js"></script>
+  <script src="js/engine/sakuga_16fps.js"></script>
+  <script src="js/engine/combat_chain.js"></script>
+  <script src="js/engine/parser.js"></script>
+  <script src="js/engine/renderer_z8.js"></script>
+
+  <!-- 3. Extensible Curriculum Registry & Plug-and-Play Phase Packs -->
+  <script src="js/modules/registry.js"></script>
+  <script src="js/modules/phases/phase_01_03_foundation.js"></script>
+  <script src="js/modules/phases/phase_04_07_combat.js"></script>
+  <script src="js/modules/phases/phase_08_10_roguelite.js"></script>
+  <script src="js/modules/phases/phase_11_12_finale.js"></script>
+
+  <!-- 4. UI Controllers & Bootstrapper -->
+  <script src="js/ui/draft_modal.js"></script>
+  <script src="js/ui/export_builder.js"></script>
+  <script src="js/ui/mission_sidebar.js"></script>
+  <script src="js/ui/dock_chips.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
