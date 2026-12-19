@@ -133,7 +133,7 @@ window.CapyStudio.RendererZ8 = (function () {
     ctx.fillStyle = "#6ee7b7";
     ctx.font = "800 12.5px JetBrains Mono, monospace";
     ctx.textAlign = "center";
-    ctx.fillText("HERO KAI · LOVE & EARTH STUDIO v2.6 · 15 PENANG BIOMES", 640, 260);
+    ctx.fillText("HERO KAI · LOVE & EARTH STUDIO v2.8 · 15 PENANG BIOMES", 640, 260);
 
     ctx.fillStyle = "#f8fafc";
     ctx.font = "900 32px Inter, system-ui, sans-serif";
