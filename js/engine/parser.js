@@ -123,6 +123,7 @@ window.CapyStudio.Parser = (function () {
       state.world.biome = nextBiome;
       state.vars.biome = nextBiome;
       state.world.ambientScroll = true;
+      state.world.road.propActive = false;
       const bCfg = Catalog.BIOMES[nextBiome];
       if (bCfg && bCfg.defaultWeather) state.world.weather = bCfg.defaultWeather;
       SM.spawnFloatingText(`🗺️ NEW BIOME: ${bCfg ? bCfg.title : nextBiome}!`, "#34d399", 640, 260);
@@ -273,6 +274,7 @@ window.CapyStudio.Parser = (function () {
       state.world.boss.purified = false;
       state.world.boss.staggerPips = 3;
       state.world.boss.maxStaggerPips = 3;
+      state.world.road.propActive = false;
       SM.triggerCallout("vfx_boom", 900);
       SM.spawnFloatingText("⚠️ DAY-60 LANDFILL TITAN!", "#f43f5e", 860, 350);
       SM.addLog("BOSS", `Day 60: ${cfg.label} descends (${cfg.hp} HP, ${state.world.combat.enemyShields} Eco-Shields, 3 Stagger Pips)!`, "day");
@@ -302,10 +304,10 @@ window.CapyStudio.Parser = (function () {
       SM.triggerHeroAction("magic_ouroboros", 1600);
       SM.triggerCallout("vfx_lotus", 1600);
       SM.spawnFloatingText("🪷 LOTUS PURIFICATION!", "#f472b6", 860, 340);
-      SM.setSpeech("The Hexapod Bug King is purified into the Golden Cocoon -> Baby Mantis!", SM.SPEECH_DURATION_MS);
-      SM.addLog("FINALE", "Executed purify_boss()! Hexapod Bug King purified into Baby Praying Mantis!", "stat");
+      SM.setSpeech("The Mega Landfill Titan is purified into a Lush Eco-Park!", SM.SPEECH_DURATION_MS);
+      SM.addLog("FINALE", "Executed purify_boss()! Mega Landfill Titan purified into a Lush Eco-Park!", "stat");
       window.CapyStudio.SFX.play("phaseUp");
-      return { ok: true, message: "LOTUS PURIFICATION! You purified the Day-60 Hexapod Bug King!" };
+      return { ok: true, message: "LOTUS PURIFICATION! You purified the Day-60 Mega Landfill Titan!" };
     }
 
     // Phase 12 Commands
@@ -338,7 +340,9 @@ window.CapyStudio.Parser = (function () {
     if (gridMatch) {
       const arg = unquote(gridMatch[1]);
       if (!arg || (arg.toLowerCase() !== "on" && arg.toLowerCase() !== "off")) return { ok: false, error: 'Detective Clue: stage_grid() accepts "on" or "off".' };
-      state.world.gridOn = arg.toLowerCase() === "on";
+      const turnOn = arg.toLowerCase() === "on";
+      state.world.gridOn = turnOn;
+      if (turnOn) state.world.gridActivated = true;
       return { ok: true, message: `Blueprint Stage Grid turned ${arg.toUpperCase()}!` };
     }
 
@@ -386,7 +390,7 @@ window.CapyStudio.Parser = (function () {
       if (dish.rage) { state.world.hud.rageUnlocked = true; state.world.hud.rage = Math.min(100, state.world.hud.rage + dish.rage); }
       if (dish.cleanse) state.world.combat.status = null;
       SM.triggerHeroAction("eat", 1300);
-      SM.spawnFloatingText(`+${dish.hp} HP 🥟`, "#34d399", 360, 400);
+      SM.spawnFloatingText(`+${dish.hp} HP ${dish.icon || "🥟"}`, "#34d399", 360, 400);
       SM.addLog("CAMPFIRE", `Ate ${dish.label}: ${dish.desc}`, "stat");
       return { ok: true, message: `Enjoyed ${dish.label}!` };
     }
@@ -421,6 +425,11 @@ window.CapyStudio.Parser = (function () {
       if (window.CapyStudio.DraftModal && typeof document !== "undefined") window.CapyStudio.DraftModal.openSkillDraft(pool);
       else state.world.draft.draftedSkills.push(pool[0]);
       return { ok: true, message: "Dealt 3 Roguelike Skill Cards!" };
+    }
+
+    if (/^clear_prop\s*\(\s*\)$/.test(line)) {
+      state.world.road.propActive = false;
+      return { ok: true, message: "Cleared roadside prop from stage." };
     }
 
     if (/^(eco_clean_event|sort_trash)\s*\(\s*\)$/.test(line)) {
@@ -566,14 +575,18 @@ window.CapyStudio.Parser = (function () {
       if (key === "hero") {
         if (!strVal) return { ok: false, error: 'Detective Clue: Wrap hero name in quotes, like hero = "kai".' };
         state.world.heroSpawned = true; state.world.heroName = strVal.toLowerCase() === "kai" ? "Hero Kai" : strVal; state.vars.hero = strVal;
+        state.world.gridOn = false;
         SM.triggerHeroAction("levelup", 1100);
-        return { ok: true, message: `${state.world.heroName} materialized on Z=3!` };
+        return { ok: true, message: `${state.world.heroName} materialized on Z=3! (Blueprint grid auto-hidden — use stage_grid("on") anytime.)` };
       }
       if (key === "weapon") {
         if (!strVal || !Catalog.WEAPONS[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose weapon from: ${Object.keys(Catalog.WEAPONS).join(", ")}.` };
-        const wk = strVal.toLowerCase(); state.world.armory.weapon = wk; state.vars.weapon = wk; state.world.armory.flashUntil = performance.now() + 2200;
-        SM.triggerHeroAction(Catalog.WEAPONS[wk].sheet === "kai_hammer" ? "hammer" : "sword", 1100);
-        return { ok: true, message: `Equipped ${Catalog.WEAPONS[wk].label}!` };
+        const wk = strVal.toLowerCase(); const wCfg = Catalog.WEAPONS[wk];
+        state.world.armory.weapon = wk; state.vars.weapon = wk; state.world.armory.flashUntil = performance.now() + 2200;
+        const wAction = wCfg.action || (wCfg.sheet === "kai_hammer" ? "hammer" : "sword");
+        SM.triggerHeroAction(wAction, 1800);
+        SM.spawnFloatingText(`${wCfg.icon} ${wCfg.label.toUpperCase()}!`, "#34d399", 360, 410);
+        return { ok: true, message: `Equipped ${wCfg.label}!` };
       }
       if (key === "armor") {
         if (!strVal || !Catalog.ARMORS[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose armor from: ${Object.keys(Catalog.ARMORS).join(", ")}.` };
@@ -587,9 +600,15 @@ window.CapyStudio.Parser = (function () {
         return { ok: true, message: `Equipped ${Catalog.SHIELDS[sk].label}!` };
       }
       if (key === "prop") {
-        if (!strVal || !Catalog.PROPS[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose prop from: ${Object.keys(Catalog.PROPS).join(", ")}.` };
-        state.world.road.prop = strVal.toLowerCase(); state.vars.prop = state.world.road.prop;
-        return { ok: true, message: `Placed roadside prop: ${Catalog.PROPS[state.world.road.prop].label}!` };
+        if (strVal && strVal.toLowerCase() === "none") {
+          state.world.road.propActive = false;
+          state.vars.prop = "none";
+          return { ok: true, message: "Cleared roadside prop from stage." };
+        }
+        if (!strVal || !Catalog.PROPS[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose prop from: ${Object.keys(Catalog.PROPS).join(", ")} (or "none").` };
+        const pk = strVal.toLowerCase();
+        state.world.road.prop = pk; state.world.road.propActive = true; state.vars.prop = pk;
+        return { ok: true, message: `Placed roadside prop: ${Catalog.PROPS[pk].label} (click it on stage to activate)!` };
       }
       if (key === "pickup") {
         if (!strVal || !Catalog.PICKUPS[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose pickup from: ${Object.keys(Catalog.PICKUPS).join(", ")}.` };
@@ -599,6 +618,7 @@ window.CapyStudio.Parser = (function () {
       if (key === "enemy") {
         if (!strVal || !Catalog.ENEMIES[strVal.toLowerCase()]) return { ok: false, error: `Detective Clue: Choose enemy from: ${Object.keys(Catalog.ENEMIES).join(", ")}.` };
         const ek = strVal.toLowerCase(); const cfg = Catalog.ENEMIES[ek];
+        state.world.road.propActive = false;
         state.world.combat.enemyKey = ek; state.world.combat.enemyHp = cfg.hp; state.world.combat.enemyMaxHp = cfg.hp;
         state.world.combat.enemyShields = cfg.ecoShields || (cfg.isBoss ? 3 : 1); state.world.combat.enemyMaxShields = state.world.combat.enemyShields;
         state.world.combat.hitsTaken = 0; state.world.combat.enemyMuted = false; state.vars.enemy = ek; state.vars.enemy_hp = cfg.hp;

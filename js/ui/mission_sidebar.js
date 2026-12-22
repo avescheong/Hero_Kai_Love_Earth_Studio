@@ -14,6 +14,25 @@ window.CapyStudio.MissionSidebar = (function () {
     return "🌱 Apprentice Scribe";
   }
 
+  function maybeClearStaleEditor(prevStepId, nextStepId) {
+    if (prevStepId === nextStepId) return;
+    const editor = document.getElementById("code-editor");
+    if (!editor) return;
+    const cur = editor.value.trim();
+    if (!cur) return;
+    const prevStep = Reg.getStepById(prevStepId);
+    const isPrevPreset = prevStep && (
+      cur === String(prevStep.starter || "").trim()
+      || (Array.isArray(prevStep.chips) && prevStep.chips.some((c) => cur === String(c).trim()))
+    );
+    if (isPrevPreset) {
+      editor.value = "";
+      if (window.CapyStudio.DockUI && window.CapyStudio.DockUI.updateLineGutter) {
+        window.CapyStudio.DockUI.updateLineGutter(editor);
+      }
+    }
+  }
+
   function render(state, onSelectStep) {
     const allPhases = Reg.getAllPhases();
     const phase = Reg.getPhase(state.activePhase) || allPhases[0];
@@ -31,8 +50,10 @@ window.CapyStudio.MissionSidebar = (function () {
       const shortLabel = pObj.shortTitle || pObj.title.split(" ")[0];
       btn.innerHTML = `P${pObj.id}<small>${shortLabel}</small>`;
       btn.addEventListener("click", () => {
+        const prevStepId = state.activeStepId;
         state.activePhase = pObj.id;
         state.activeStepId = (pObj.steps.find((s) => !state.completedSteps[s.id]) || pObj.steps[0]).id;
+        maybeClearStaleEditor(prevStepId, state.activeStepId);
         SFX.play("chip");
         SM.notify();
         if (onSelectStep) onSelectStep(Reg.getStepById(state.activeStepId));
@@ -52,7 +73,9 @@ window.CapyStudio.MissionSidebar = (function () {
         b.textContent = isDone ? `✓ ${step.id}` : step.id;
         b.title = step.title;
         b.addEventListener("click", () => {
+          const prevStepId = state.activeStepId;
           state.activeStepId = step.id;
+          maybeClearStaleEditor(prevStepId, step.id);
           SFX.play("chip");
           SM.notify();
           if (onSelectStep) onSelectStep(step);
@@ -91,7 +114,9 @@ window.CapyStudio.MissionSidebar = (function () {
       li.className = "step-item" + (step.id === state.activeStepId ? " active" : "") + (isDone ? " done" : "");
       li.innerHTML = `<span class="step-check">${isDone ? "✓" : step.id}</span><span>${step.title}</span>`;
       li.addEventListener("click", () => {
+        const prevStepId = state.activeStepId;
         state.activeStepId = step.id;
+        maybeClearStaleEditor(prevStepId, step.id);
         SM.notify();
         if (onSelectStep) onSelectStep(step);
       });

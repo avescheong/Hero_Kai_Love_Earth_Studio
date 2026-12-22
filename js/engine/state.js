@@ -19,6 +19,7 @@ window.CapyStudio.StateManager = (function () {
 
       world: {
         gridOn: false,
+        gridActivated: false,
         biome: null,
         sky: null,
         weather: "none",
@@ -47,7 +48,7 @@ window.CapyStudio.StateManager = (function () {
         },
 
         armory: { weapon: null, armor: null, shieldGear: null, loadoutTuple: null, flashUntil: 0 },
-        road: { prop: null, pickup: null, pickupCollected: false, campfireChoiceMade: false,
+        road: { prop: null, propActive: false, pickup: null, pickupCollected: false, campfireChoiceMade: false,
           resolvedLandmarks: {}, shrineVisited: false, ecoCleanDone: false },
 
         combat: {
@@ -225,7 +226,7 @@ window.CapyStudio.StateManager = (function () {
   function buildPythonExport() {
     const header = [
       "# ==================================================================",
-      "# Hero Kai: Love & Earth Studio (v2.5 Penang 15-Biome Edition)",
+      "# Hero Kai: Love & Earth Studio (v2.8 Penang 15-Biome Edition)",
       `# Exported: ${new Date().toISOString()}`,
       `# Progress: ${Object.keys(state.completedSteps).length} / 60 Steps`,
       "# ==================================================================",

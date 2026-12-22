@@ -155,7 +155,7 @@ window.CapyStudio.DraftModal = (function () {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "draft-card epic";
-      btn.innerHTML = `<span class="card-rarity">100% Plant-Based</span><span class="card-icon">🥟</span><h4>${dish.label}</h4><p>${dish.desc}</p>`;
+      btn.innerHTML = `<span class="card-rarity">100% Plant-Based</span><span class="card-icon">${dish.icon || "🥟"}</span><h4>${dish.label}</h4><p>${dish.desc}</p>`;
       btn.addEventListener("click", () => {
         const st = SM.getState();
         st.world.hud.hpUnlocked = true;
@@ -164,7 +164,7 @@ window.CapyStudio.DraftModal = (function () {
         if (dish.cleanse) st.world.combat.status = null;
         st.world.road.campfireChoiceMade = true;
         SM.triggerHeroAction("eat", 1400);
-        SM.spawnFloatingText(`+${dish.hp} HP 🥟`, "#34d399", 360, 400);
+        SM.spawnFloatingText(`+${dish.hp} HP ${dish.icon || "🥟"}`, "#34d399", 360, 400);
         SM.addLog("KITCHEN", `Enjoyed ${dish.label}: ${dish.desc}`, "stat");
         SFX.play("stat");
         close(); SM.notify();

@@ -9,7 +9,7 @@
         story: "Every Love & Earth world starts in a blank dark void. Turn on the 16:9 Stage Blueprint Grid so we can see where each Z-layer will live!",
         syntax: 'stage_grid("on")', starter: 'stage_grid("on")', chips: ['stage_grid("on")', 'stage_grid("off")'],
         hints: { apprentice: 'Click stage_grid("on") and press Run!', wizard: 'Parentheses () and quotes "on" pass a string to a function.', master: 'Toggle Z-Layers in Tools to inspect Z=0 to Z=7.' },
-        validate: (s) => s.world.gridOn === true },
+        validate: (s) => s.world.gridOn === true || s.world.gridActivated === true },
       { id: "1.2", title: "Paint Your Seamless 21:9 Penang Biome (Z=0)", spell: "Spell 5 · String Variable",
         story: "Paint our brand-new seamless 21:9 Penang background layer (Z=0)! Pick Penang 1st Bridge, Penang 2nd Bridge, Tzu-Chi Education Centre, Sri Nibong EPEC, or George Town Heritage Walk.",
         syntax: 'biome = "penang_first_bridge"', starter: 'biome = "penang_first_bridge"',

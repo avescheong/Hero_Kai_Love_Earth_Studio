@@ -12,7 +12,8 @@ window.CapyStudio.RendererZ8 = (function () {
 
   let particles = [];
   let lastWeatherType = "none";
-  const PICKUP_HITBOX = { x: 635, y: 565, r: 64 };
+  const PROP_HITBOX = { x: 540, y: 525, r: 78 };
+  const PICKUP_HITBOX = { x: 725, y: 565, r: 64 };
 
   const voidStars = Array.from({ length: 55 }, () => ({
     x: Math.random() * 1280,
@@ -259,21 +260,28 @@ window.CapyStudio.RendererZ8 = (function () {
     }
 
     const frameIdx = isReducedMotion() ? 0 : Sakuga.getFrameIndex(now, state.speed);
-    if (state.world.road.prop) {
-      ctx.save(); ctx.fillStyle = "rgba(0, 0, 0, 0.34)"; ctx.beginPath(); ctx.ellipse(560, 580, 62, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    if (state.world.road.prop && state.world.road.propActive !== false) {
+      ctx.save(); ctx.fillStyle = "rgba(0, 0, 0, 0.34)"; ctx.beginPath(); ctx.ellipse(PROP_HITBOX.x, 580, 62, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       const pCfg = Catalog.PROPS[state.world.road.prop] || Catalog.PROPS.recycling_station;
-      Sakuga.drawSheet4x4(ctx, Assets.get(pCfg.sheet || "prop_campfire"), frameIdx, 560, 585, 168, 168);
+      Sakuga.drawSheet4x4(ctx, Assets.get(pCfg.sheet || "prop_campfire"), frameIdx, PROP_HITBOX.x, 585, 168, 168);
       ctx.save();
-      ctx.fillStyle = "rgba(11, 16, 32, 0.82)"; drawRoundedRect(ctx, 464, 588, 192, 24, 6); ctx.fill();
-      ctx.fillStyle = "#fde68a"; ctx.font = "700 11px Inter, system-ui, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`${pCfg.icon} ${pCfg.label}`, 560, 604);
+      const propLabel = `${pCfg.icon} ${pCfg.label} · Click!`;
+      ctx.font = "700 11px Inter, system-ui, sans-serif";
+      const pw = Math.max(180, Math.min(280, ctx.measureText(propLabel).width + 24));
+      ctx.fillStyle = "rgba(11, 16, 32, 0.86)";
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+      ctx.lineWidth = 1.2;
+      drawRoundedRect(ctx, PROP_HITBOX.x - pw / 2, 588, pw, 24, 999);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fde68a"; ctx.textAlign = "center";
+      ctx.fillText(propLabel, PROP_HITBOX.x, 604);
       ctx.restore();
     }
 
     if (state.world.road.pickup && !state.world.road.pickupCollected) {
       const pkCfg = Catalog.PICKUPS[state.world.road.pickup] || Catalog.PICKUPS.veggie_bento;
       const bob = Math.sin(now * 0.006) * 5;
-      Sakuga.drawSheet4x4(ctx, Assets.get("pickup_crate"), frameIdx, PICKUP_HITBOX.x, PICKUP_HITBOX.y + 42 + bob, 112, 112);
+      Sakuga.drawSheet4x4(ctx, Assets.get(pkCfg.sheet || "pickup_crate"), frameIdx, PICKUP_HITBOX.x, PICKUP_HITBOX.y + 42 + bob, 112, 112);
       ctx.save();
       ctx.fillStyle = "rgba(9, 14, 28, 0.86)";
       ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
@@ -322,6 +330,8 @@ window.CapyStudio.RendererZ8 = (function () {
       else if (w.heroAction === "levelup") sheetKey = "kai_levelup";
       else if (w.heroAction === "catch_bag") sheetKey = "kai_catch_bag";
       else if (w.heroAction === "sword") sheetKey = "kai_sword";
+      else if (w.heroAction === "gloves") sheetKey = "kai_gloves";
+      else if (w.heroAction === "ribbon") sheetKey = "kai_ribbon";
       else if (w.heroAction === "hammer") sheetKey = "kai_hammer";
       else if (w.heroAction === "parry") sheetKey = "kai_parry";
       else if (w.heroAction === "eat") sheetKey = "kai_eat_bao";
@@ -851,6 +861,7 @@ window.CapyStudio.RendererZ8 = (function () {
   }
 
   return {
+    PROP_HITBOX,
     PICKUP_HITBOX,
     triggerShake,
     triggerConfetti,

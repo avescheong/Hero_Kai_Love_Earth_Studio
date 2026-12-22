@@ -128,7 +128,7 @@ window.CapyStudio.CombatChain = (function () {
     applyLandmarkPassive(state, SM);
     boostEcoHealth(state, 12);
 
-    const actionAnim = wCfg && wCfg.sheet === "kai_hammer" ? "hammer" : "sword";
+    const actionAnim = (wCfg && wCfg.action) || (wCfg && wCfg.sheet === "kai_hammer" ? "hammer" : "sword");
     SM.triggerHeroAction(actionAnim, 900);
     SM.triggerCallout(isCrit || hitRes.brokeShield ? "vfx_crit" : (wCfg ? wCfg.callout : "vfx_pow"), 900);
     const tagTxt = hitRes.brokeShield ? `SHIELD CRACK! -${dmg}` : (isCrit ? `CRIT! -${dmg}` : `-${dmg}`);

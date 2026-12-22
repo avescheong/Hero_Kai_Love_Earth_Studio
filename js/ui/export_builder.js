@@ -140,10 +140,15 @@ window.CapyStudio.ExportBuilder = (function () {
       <button id="btn-dl-passport" class="tool-btn accent" type="button">⬇️ Download Passport .json</button>
     `;
 
-    document.getElementById("btn-copy-passport").addEventListener("click", () => {
+    document.getElementById("btn-copy-passport").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
       const json = JSON.stringify(passport, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(json).catch(() => {});
+      }
+      if (btn) {
+        btn.textContent = "✅ Copied Mastery JSON!";
+        setTimeout(() => { btn.textContent = "📋 Copy Mastery JSON"; }, 1800);
       }
       SFX.play("compile");
     });

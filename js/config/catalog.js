@@ -294,15 +294,15 @@ window.CapyStudio.Catalog = {
   },
 
   WEAPONS: {
-    bamboo_tongs: { label: "Bamboo Litter Tongs", icon: "🥢", atkBonus: 6, sheet: "kai_sword", callout: "vfx_pow" },
-    watering_can: { label: "Purifying Watering Can", icon: "🚿", atkBonus: 10, sheet: "kai_hammer", callout: "vfx_boom" },
-    eco_gloves: { label: "Eco-Sort Recycling Gloves", icon: "🧤", atkBonus: 8, sheet: "kai_sword", callout: "vfx_crit" },
-    ribbon_cutter: { label: "Upcycle Ribbon Cutter", icon: "✂️", atkBonus: 7, sheet: "kai_sword", callout: "vfx_pow" },
+    bamboo_tongs: { label: "Bamboo Litter Tongs", icon: "🥢", atkBonus: 6, sheet: "kai_sword", action: "sword", callout: "vfx_pow" },
+    watering_can: { label: "Purifying Watering Can", icon: "🚿", atkBonus: 10, sheet: "kai_hammer", action: "hammer", callout: "vfx_boom" },
+    eco_gloves: { label: "Eco-Sort Recycling Gloves", icon: "🧤", atkBonus: 8, sheet: "kai_gloves", action: "gloves", callout: "vfx_crit" },
+    ribbon_cutter: { label: "Upcycle Ribbon Cutter", icon: "✂️", atkBonus: 7, sheet: "kai_ribbon", action: "ribbon", callout: "vfx_pow" },
     // Backward-compatible aliases
-    iron_sword: { label: "Bamboo Litter Tongs", icon: "🥢", atkBonus: 6, sheet: "kai_sword", callout: "vfx_pow" },
-    forge_hammer: { label: "Purifying Watering Can", icon: "🚿", atkBonus: 10, sheet: "kai_hammer", callout: "vfx_boom" },
-    twin_blades: { label: "Eco-Sort Recycling Gloves", icon: "🧤", atkBonus: 8, sheet: "kai_sword", callout: "vfx_crit" },
-    flying_dagger: { label: "Upcycle Ribbon Cutter", icon: "✂️", atkBonus: 7, sheet: "kai_sword", callout: "vfx_pow" }
+    iron_sword: { label: "Bamboo Litter Tongs", icon: "🥢", atkBonus: 6, sheet: "kai_sword", action: "sword", callout: "vfx_pow" },
+    forge_hammer: { label: "Purifying Watering Can", icon: "🚿", atkBonus: 10, sheet: "kai_hammer", action: "hammer", callout: "vfx_boom" },
+    twin_blades: { label: "Eco-Sort Recycling Gloves", icon: "🧤", atkBonus: 8, sheet: "kai_gloves", action: "gloves", callout: "vfx_crit" },
+    flying_dagger: { label: "Upcycle Ribbon Cutter", icon: "✂️", atkBonus: 7, sheet: "kai_ribbon", action: "ribbon", callout: "vfx_pow" }
   },
 
   ARMORS: {
@@ -328,33 +328,33 @@ window.CapyStudio.Catalog = {
   },
 
   PROPS: {
-    recycling_station: { label: "4-Bin Recycling Station", icon: "♻️", sheet: "prop_campfire" },
-    mindful_bell: { label: "Mindful Bell & Lotus Cushion", icon: "🔔", sheet: "prop_bell" },
-    lotus_shrine: { label: "Compassionate Lotus Shrine", icon: "🪷", sheet: "vfx_lotus" },
-    community_tea: { label: "Community Tea & Bento Stand", icon: "🍵", sheet: "pickup_crate" },
-    solar_bench: { label: "Solar Park Charging Bench", icon: "☀️", sheet: "prop_campfire" },
+    recycling_station: { label: "4-Bin Recycling Station", icon: "♻️", sheet: "prop_campfire", reward: { gold: 20, eco: 15, text: "♻️ Sorted 4-Bin Station (+20G, +15% Eco)!" } },
+    mindful_bell: { label: "Mindful Bell & Lotus Cushion", icon: "🔔", sheet: "prop_bell", reward: { rage: 20, cleanse: true, text: "🔔 Mindful Bell Cleansed (+20 Harmony)!" } },
+    lotus_shrine: { label: "Compassionate Lotus Shrine", icon: "🪷", sheet: "vfx_lotus", reward: { hp: 25, shield: 20, text: "🪷 Lotus Blessing (+25 HP, +20 Shield)!" } },
+    community_tea: { label: "Community Tea & Bento Stand", icon: "🍵", sheet: "prop_tea_stall", reward: { hp: 30, rage: 10, text: "🍵 Warm Herbal Tea (+30 HP, +10 Harmony)!" } },
+    solar_bench: { label: "Solar Park Charging Bench", icon: "☀️", sheet: "prop_solar_bench", reward: { shield: 25, rage: 15, text: "☀️ Solar Charge (+25 Shield, +15 Harmony)!" } },
     // Backward-compatible aliases
-    campfire: { label: "4-Bin Recycling Station", icon: "♻️", sheet: "prop_campfire" },
-    wishing_well: { label: "Mindful Bell & Lotus Cushion", icon: "🔔", sheet: "prop_bell" },
-    loom: { label: "Community Tea & Bento Stand", icon: "🍵", sheet: "pickup_crate" },
-    anvil: { label: "Solar Park Charging Bench", icon: "☀️", sheet: "prop_campfire" }
+    campfire: { label: "4-Bin Recycling Station", icon: "♻️", sheet: "prop_campfire", reward: { gold: 20, eco: 15, text: "♻️ Sorted 4-Bin Station (+20G, +15% Eco)!" } },
+    wishing_well: { label: "Mindful Bell & Lotus Cushion", icon: "🔔", sheet: "prop_bell", reward: { rage: 20, cleanse: true, text: "🔔 Mindful Bell Cleansed (+20 Harmony)!" } },
+    loom: { label: "Community Tea & Bento Stand", icon: "🍵", sheet: "prop_tea_stall", reward: { hp: 30, rage: 10, text: "🍵 Warm Herbal Tea (+30 HP, +10 Harmony)!" } },
+    anvil: { label: "Solar Park Charging Bench", icon: "☀️", sheet: "prop_solar_bench", reward: { shield: 25, rage: 15, text: "☀️ Solar Charge (+25 Shield, +15 Harmony)!" } }
   },
 
   PICKUPS: {
-    veggie_bento: { label: "Plant-Based Bento & Tea Tray", gold: 15, hp: 10, icon: "🍱" },
-    solar_orb: { label: "Solar Clean-Energy Orb", gold: 10, hp: 20, icon: "☀️" },
-    eco_sprout: { label: "Golden Seed Sprout", gold: 20, hp: 15, icon: "🌱" },
+    veggie_bento: { label: "Plant-Based Bento & Tea Tray", gold: 15, hp: 10, icon: "🍱", sheet: "pickup_crate" },
+    solar_orb: { label: "Solar Clean-Energy Orb", gold: 10, hp: 20, icon: "☀️", sheet: "vfx_sunbeam" },
+    eco_sprout: { label: "Golden Seed Sprout", gold: 20, hp: 15, icon: "🌱", sheet: "vfx_sprout" },
     // Backward-compatible aliases
-    crate: { label: "Plant-Based Bento & Tea Tray", gold: 15, hp: 10, icon: "🍱" },
-    energy_orb: { label: "Solar Clean-Energy Orb", gold: 10, hp: 20, icon: "☀️" },
-    bounce_spring: { label: "Golden Seed Sprout", gold: 20, hp: 15, icon: "🌱" }
+    crate: { label: "Plant-Based Bento & Tea Tray", gold: 15, hp: 10, icon: "🍱", sheet: "pickup_crate" },
+    energy_orb: { label: "Solar Clean-Energy Orb", gold: 10, hp: 20, icon: "☀️", sheet: "vfx_sunbeam" },
+    bounce_spring: { label: "Golden Seed Sprout", gold: 20, hp: 15, icon: "🌱", sheet: "vfx_sprout" }
   },
 
   VEG_FOODS: {
-    bao: { label: "Steamed Vegetable Bao", hp: 35, rage: 0, cleanse: false, desc: "100% plant-based bamboo steamer bao: restores +35 HP!" },
-    nasi_lemak: { label: "Plant-Based Nasi Lemak", hp: 40, rage: 10, cleanse: false, desc: "Fragrant coconut rice & sambal: +40 HP and +10 Harmony!" },
-    orange_tea: { label: "Salt-Steamed Orange (盐蒸橙子) & Ginseng Tea", hp: 15, rage: 50, cleanse: true, desc: "Cleanses status ailments and grants +50 Harmony!" },
-    lotus_soup: { label: "Compassionate Lotus Soup", hp: 30, rage: 25, cleanse: true, desc: "Purifies debuffs, +30 HP, and +25 Harmony!" }
+    bao: { label: "Steamed Vegetable Bao", icon: "🥟", hp: 35, rage: 0, cleanse: false, desc: "100% plant-based bamboo steamer bao: restores +35 HP!" },
+    nasi_lemak: { label: "Plant-Based Nasi Lemak", icon: "🍛", hp: 40, rage: 10, cleanse: false, desc: "Fragrant coconut rice & sambal: +40 HP and +10 Harmony!" },
+    orange_tea: { label: "Salt-Steamed Orange (盐蒸橙子) & Ginseng Tea", icon: "🍊", hp: 15, rage: 50, cleanse: true, desc: "Cleanses status ailments and grants +50 Harmony!" },
+    lotus_soup: { label: "Compassionate Lotus Soup", icon: "🪷", hp: 30, rage: 25, cleanse: true, desc: "Purifies debuffs, +30 HP, and +25 Harmony!" }
   },
 
   JING_SI_APHORISMS: [

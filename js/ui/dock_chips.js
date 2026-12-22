@@ -14,13 +14,24 @@ window.CapyStudio.DockUI = (function () {
     gutter.textContent = nums.join("\n");
   }
 
-  // Fix #2: Smart Choice Chip replacement (replaces matching variable assignment instead of stacking duplicates)
+  // Fix #2: Smart Choice Chip replacement (replaces matching variable assignment or function call instead of stacking duplicates)
   function applySmartChip(editor, chipText) {
     const curLines = editor.value ? editor.value.split("\n") : [];
     const varMatch = chipText.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
     if (varMatch) {
       const key = varMatch[1];
       const idx = curLines.findIndex((ln) => new RegExp(`^\\s*${key}\\s*=`).test(ln));
+      if (idx >= 0) {
+        curLines[idx] = chipText;
+        editor.value = curLines.join("\n");
+        updateLineGutter(editor);
+        return;
+      }
+    }
+    const fnMatch = chipText.match(/^([a-zA-Z_][a-zA-Z0-9_.]*)\s*\(/);
+    if (fnMatch) {
+      const fnName = fnMatch[1].replace(/\./g, "\\.");
+      const idx = curLines.findIndex((ln) => new RegExp(`^\\s*${fnName}\\s*\\(`).test(ln));
       if (idx >= 0) {
         curLines[idx] = chipText;
         editor.value = curLines.join("\n");

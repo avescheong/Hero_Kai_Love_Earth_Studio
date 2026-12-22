@@ -240,8 +240,13 @@
     if (scrBtn) scrBtn.textContent = state.world.ambientScroll ? "♾️ Infinite Scroll: ON" : "♾️ Infinite Scroll: OFF";
 
     document.querySelectorAll(".speed-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.speed) === state.speed));
+    const battleBtn = document.getElementById("btn-stage-battle");
+    if (battleBtn && state.world.combat.enemyKey) {
+      const alive = state.world.combat.enemyHp > 0 && !state.world.boss.purified;
+      battleBtn.textContent = alive ? "🌿 Eco-Cleanse" : "⚔️ Next Encounter";
+    }
     const tacBtn = document.getElementById("btn-stage-tactics");
-    if (tacBtn) tacBtn.classList.toggle("hidden", !state.world.combat.enemyKey);
+    if (tacBtn) tacBtn.classList.toggle("hidden", !(state.world.combat.enemyKey && state.world.combat.enemyHp > 0 && !state.world.boss.purified));
     const evBtn = document.getElementById("btn-stage-event");
     if (evBtn) evBtn.classList.toggle("hidden", !state.world.biome);
   }
@@ -446,8 +451,9 @@
         }
         return;
       }
-      if ((saveM && !saveM.classList.contains("hidden")) || (interM && !interM.classList.contains("hidden"))) return;
-      if (document.activeElement === editor) return;
+      if ((saveM && !saveM.classList.contains("hidden")) || (interM && !interM.classList.contains("hidden")) || (lcc && !lcc.classList.contains("hidden"))) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(activeTag)) return;
       const key = e.key.toLowerCase();
       if (key === "q" && SM.getState().world.companions.stringUnlocked) {
         const msg = Combat.triggerCompanionTagIn(SM, "string"); Renderer.triggerShake(5, 180); evaluateAllStepCompletions(); SM.notify(); Dock.setFeedback("success", msg);
@@ -459,23 +465,67 @@
       }
     });
 
-    // Canvas Pickup Hit-Testing
+    // Canvas Pickup & Roadside Prop Hit-Testing + Pointer Cursor Affordance
+    function getCanvasLogicalPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        lx: ((e.clientX - rect.left) / rect.width) * 1280,
+        ly: ((e.clientY - rect.top) / rect.height) * 720
+      };
+    }
+
+    canvas.addEventListener("mousemove", (e) => {
+      const st = SM.getState();
+      const { lx, ly } = getCanvasLogicalPos(e);
+      const onPickup = Boolean(st.world.road.pickup && !st.world.road.pickupCollected)
+        && Math.hypot(lx - Renderer.PICKUP_HITBOX.x, ly - Renderer.PICKUP_HITBOX.y) <= Renderer.PICKUP_HITBOX.r + 36;
+      const onProp = Boolean(st.world.road.prop && st.world.road.propActive !== false)
+        && Math.hypot(lx - Renderer.PROP_HITBOX.x, ly - Renderer.PROP_HITBOX.y) <= Renderer.PROP_HITBOX.r + 26;
+      canvas.style.cursor = (onPickup || onProp) ? "pointer" : "default";
+    });
+
     canvas.addEventListener("click", (e) => {
       const st = SM.getState();
-      if (!st.world.road.pickup || st.world.road.pickupCollected) return;
-      const rect = canvas.getBoundingClientRect();
-      const lx = ((e.clientX - rect.left) / rect.width) * 1280;
-      const ly = ((e.clientY - rect.top) / rect.height) * 720;
-      const hb = Renderer.PICKUP_HITBOX;
-      if (Math.hypot(lx - hb.x, ly - hb.y) <= hb.r + 36) {
-        const pk = Catalog.PICKUPS[st.world.road.pickup];
-        st.world.road.pickupCollected = true;
-        if (pk.gold) { st.world.hud.goldUnlocked = true; st.world.hud.gold += pk.gold; }
-        if (pk.hp) { st.world.hud.hpUnlocked = true; st.world.hud.hp = Math.min(st.world.hud.maxHp, (st.world.hud.hp || 70) + pk.hp); }
-        SM.spawnFloatingText(`${pk.icon} +${pk.gold}G`, "#facc15", hb.x, hb.y - 20);
-        SM.addLog("PICKUP", `Collected ${pk.label}!`, "stat");
-        SFX.play("stat"); evaluateAllStepCompletions(); SM.notify();
-        Dock.setFeedback("success", `Collected ${pk.label} on the road!`);
+      const { lx, ly } = getCanvasLogicalPos(e);
+
+      // 1. Check active Pickup first
+      if (st.world.road.pickup && !st.world.road.pickupCollected) {
+        const hb = Renderer.PICKUP_HITBOX;
+        if (Math.hypot(lx - hb.x, ly - hb.y) <= hb.r + 36) {
+          const pk = Catalog.PICKUPS[st.world.road.pickup];
+          st.world.road.pickupCollected = true;
+          if (pk.gold) { st.world.hud.goldUnlocked = true; st.world.hud.gold += pk.gold; }
+          if (pk.hp) { st.world.hud.hpUnlocked = true; st.world.hud.hp = Math.min(st.world.hud.maxHp, (st.world.hud.hp || 70) + pk.hp); }
+          SM.spawnFloatingText(`${pk.icon} +${pk.gold}G`, "#facc15", hb.x, hb.y - 20);
+          SM.addLog("PICKUP", `Collected ${pk.label}!`, "stat");
+          canvas.style.cursor = "default";
+          SFX.play("stat"); evaluateAllStepCompletions(); SM.notify();
+          Dock.setFeedback("success", `Collected ${pk.label} on the road!`);
+          return;
+        }
+      }
+
+      // 2. Check active Roadside Prop (click to activate reward & dismiss cleanly)
+      if (st.world.road.prop && st.world.road.propActive !== false) {
+        const phb = Renderer.PROP_HITBOX;
+        if (Math.hypot(lx - phb.x, ly - phb.y) <= phb.r + 26) {
+          const pCfg = Catalog.PROPS[st.world.road.prop] || Catalog.PROPS.recycling_station;
+          const rw = pCfg.reward || { gold: 15, text: `${pCfg.icon} Used ${pCfg.label}!` };
+          st.world.road.propActive = false;
+          if (rw.gold) { st.world.hud.goldUnlocked = true; st.world.hud.gold += rw.gold; }
+          if (rw.hp) { st.world.hud.hpUnlocked = true; st.world.hud.hp = Math.min(st.world.hud.maxHp || 100, (st.world.hud.hp || 70) + rw.hp); }
+          if (rw.shield) { st.world.hud.shieldUnlocked = true; st.world.hud.shield += rw.shield; }
+          if (rw.rage) { st.world.hud.rageUnlocked = true; st.world.hud.rage = Math.min(100, (st.world.hud.rage || 0) + rw.rage); }
+          if (rw.eco) { st.world.ecoHealth = Math.min(100, (st.world.ecoHealth || 35) + rw.eco); }
+          if (rw.cleanse) { st.world.combat.status = null; st.world.combat.cleansed = true; st.world.combat.cleanseFxUntil = performance.now() + 2000; }
+          SM.triggerHeroAction("levelup", 1000);
+          SM.spawnFloatingText(rw.text, "#34d399", phb.x, phb.y - 24);
+          SM.addLog("PROP", `${rw.text} (${pCfg.label} cleared from road)`, "stat");
+          Renderer.triggerConfetti(30);
+          canvas.style.cursor = "default";
+          SFX.play("stat"); evaluateAllStepCompletions(); SM.notify();
+          Dock.setFeedback("success", `${rw.text}`);
+        }
       }
     });
 
